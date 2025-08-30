@@ -1,0 +1,358 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Font Face Declarations with TTF files */
+@font-face {
+  font-family: 'Amador Gothic';
+  src: url('/fonts/AmadorGothic.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Beeaty Weather Bold';
+  src: url('/fonts/BeeathyWeatherBold.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Aesthetic Display';
+  src: url('/fonts/AestheticDisplay.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Rocklogo';
+  src: url('/fonts/Rocklogo.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* CSS Custom Properties - Dark Gold Theme System */
+:root {
+  /* Theme Colors */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8FAFC;
+  --text-primary: #1E293B;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  
+  /* Dark Gold Gradients */
+  --gradient-primary: linear-gradient(135deg, #B45309, #D97706, #F59E0B);
+  --gradient-secondary: linear-gradient(135deg, #92400E, #B45309, #D97706);
+  --gradient-accent: var(--gradient-primary);
+  
+  /* Accent Colors - Dark Gold Palette */
+  --accent-purple: #B45309;  /* Changed to dark gold */
+  --accent-silver: #94A3B8;
+  --accent-gold: #F59E0B;
+  
+  /* Surface Colors */
+  --surface-primary: rgba(255, 255, 255, 0.95);
+  --surface-secondary: rgba(248, 250, 252, 0.8);
+  
+  /* Typography Variables with strong fallbacks */
+  --font-primary-heading: 'Amador Gothic', 'Playfair Display', 'Georgia', serif;
+  --font-arabic-line: 'Beeaty Weather Bold', 'Amiri', 'Times New Roman', serif;
+  --font-display-accent: 'Aesthetic Display', 'Crimson Text', 'Georgia', serif;
+  --font-rocklogo: 'Rocklogo', 'Inter', 'Arial', sans-serif;
+  --font-body: 'Montserrat', 'system-ui', '-apple-system', 'BlinkMacSystemFont', sans-serif;
+  
+  /* Shadow Definitions */
+  --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-strong: 0 8px 25px rgba(0, 0, 0, 0.2);
+  
+  /* Texture Pattern - Dark Gold */
+  --texture-pattern: radial-gradient(circle at 1px 1px, rgba(180, 83, 9, 0.05) 1px, transparent 0);
+  --texture-size: 20px 20px;
+}
+
+/* Global Styles */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body {
+  background: var(--bg-primary);
+  background-image: var(--texture-pattern);
+  background-size: var(--texture-size);
+  min-height: 100vh;
+}
+
+/* Typography Hierarchy with Better Contrast */
+h1 {
+  font-family: var(--font-primary-heading);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+h2 {
+  font-family: var(--font-primary-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+h3 {
+  font-family: var(--font-display-accent);
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+h4 {
+  font-family: var(--font-rocklogo);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+p {
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 1.5vw, 1rem);
+  line-height: 1.7;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* Arabic Line Styling - Only for Special Carthaginian Quotes */
+.arabic-quote {
+  font-family: var(--font-arabic-line);
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  margin: 1rem 0 2rem 0;
+  letter-spacing: 0.05em;
+  font-style: italic;
+}
+
+/* Custom Button Styles - Single Gradient System */
+.btn-primary {
+  background: var(--gradient-accent);
+  color: white;
+  padding: 0.875rem 2rem;
+  border-radius: 0.75rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-medium);
+  border: none;
+  cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  font-size: 1rem;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-strong);
+  filter: brightness(1.1);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  padding: 0.875rem 2rem;
+  border: 2px solid transparent;
+  border-radius: 0.75rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+  position: relative;
+  font-size: 1rem;
+}
+
+.btn-secondary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  padding: 2px;
+  background: var(--gradient-accent);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+}
+
+.btn-secondary:hover {
+  background: var(--gradient-accent);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+/* Event Detail Cards */
+.event-detail-card {
+  background: var(--surface-primary);
+  border: 1px solid #e2e8f0;
+}
+
+/* Card Styles */
+.card-carthaginian {
+  background: var(--surface-primary);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 1rem;
+  padding: 2rem;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-soft);
+}
+
+.card-carthaginian:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-medium);
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+/* 3D Element Placeholder Styles */
+.element-3d-placeholder {
+  width: 100%;
+  height: 200px;
+  background: var(--gradient-secondary);
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: var(--font-body);
+  font-weight: 500;
+  text-align: center;
+  border: 2px dashed var(--accent-gold);
+  transition: all 0.3s ease;
+}
+
+.element-3d-placeholder:hover {
+  background: var(--gradient-primary);
+  border-color: var(--accent-gold);
+  color: white;
+}
+
+/* Navbar Styles */
+.navbar-glass {
+  background: var(--surface-primary);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+/* Countdown Timer Style */
+.countdown-timer {
+  background: var(--gradient-accent);
+}
+
+/* Section Spacing */
+.section-padding {
+  padding: 5rem 0;
+}
+
+.section-padding-lg {
+  padding: 8rem 0;
+}
+
+/* Animation Classes */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 175, 55, 0.2),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 3rem 0;
+  }
+  
+  .section-padding-lg {
+    padding: 4rem 0;
+  }
+}
+
+/* Smooth Scrolling */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Focus Styles */
+*:focus {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+/* Selection Styles */
+::selection {
+  background: var(--accent-gold);
+  color: white;
+}
+
+/* Logo Display - Light Mode Only */
+.logo-for-light-mode {
+  display: block !important;
+}
+
+.logo-for-dark-mode {
+  display: none !important;
+}
+
+/* Partner Glowing Containers - Dark Gold Theme */
+.partner-glow-container {
+  background: rgba(180, 83, 9, 0.15);  /* Dark gold fill */
+  border: 1px solid rgba(180, 83, 9, 1);
+  backdrop-filter: blur(25px);
+  box-shadow: 0 0 20px rgba(217, 119, 6, 0.8);
+  transition: all 0.3s ease;
+}
+
+.partner-glow-container:hover {
+  background: rgba(180, 83, 9, 0.2);  /* More dark gold on hover */
+  border-color: rgba(180, 83, 9, 1);
+  box-shadow: 0 0 20px rgba(217, 119, 6, 0.95);
+}
